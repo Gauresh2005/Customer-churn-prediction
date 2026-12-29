@@ -208,3 +208,5 @@ Open `http://localhost:8000/docs` to test the API.
 **Gauresh Barge**
 
 GitHub: https://github.com/Gauresh2005
+
+CI/CD pipeline configured with GitHub Actions and Render.
