@@ -30,5 +30,10 @@ jobs:
         - name: Run backend tests
           run:
             python -m pytest -v
+          
+        - name: Build docker image
+          run: 
+            docker build -t customer-churn-api:ci .
+        
 
 
