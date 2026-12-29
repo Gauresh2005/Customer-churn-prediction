@@ -54,7 +54,6 @@ def test_predict_with_missing_field():
 
     assert response.status_code == 422
 
-def test_ci_failure():
-    assert 1 == 2
-    
+
+
     
