@@ -17,6 +17,13 @@ jobs:
         - name: Checkout repository
           uses: actions/checkout@v4
 
+        - name: Display workflow information
+          run: |
+            echo "Repository: ${{github.repository}}"
+            echo "Branch: ${{github.ref_name}}"
+            echo "Triggered by: ${{github.actor}}"
+            echo "Event: ${{github.event_name}}"
+
         - name: Setup python
           uses: actions/setup-python@v5
           with:
@@ -56,5 +63,3 @@ jobs:
           if: always()
           run:
             docker stop churn-api || true
-
-
