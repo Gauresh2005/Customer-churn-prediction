@@ -40,11 +40,11 @@ jobs:
           
         - name: Build docker image
           run: 
-            docker build -t customer-churn-api:ci .
+            docker build -t ${{vars.IMAGE_NAME}} .
         
         - name: Run docker container
           run:
-            docker run -d --name churn-api -p 8000:8000 customer-churn-api:ci
+            docker run -d --name churn-api -p 8000:8000 ${{vars.IMAGE_NAME}}
 
         - name: Check API healthpoint
           run: |
