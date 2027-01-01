@@ -4,8 +4,8 @@ An end-to-end Machine Learning project that predicts whether a telecom customer 
 
 ## Live Demo
 
-- **Live API:** `https://customer-churn-prediction-api-e0go.onrender.com/`
-- **API Documentation (Swagger):** `https://customer-churn-prediction-api-e0go.onrender.com/docs`
+- **Live API:** https://customer-churn-prediction-api-e0go.onrender.com/
+- **API Documentation (Swagger):** https://customer-churn-prediction-api-e0go.onrender.com/docs
 - **GitHub Repository:** https://github.com/Gauresh2005/Customer-churn-prediction
 
 ## Project Overview
@@ -16,6 +16,8 @@ This project develops a machine learning pipeline to estimate churn probability 
 
 The model prioritizes **recall** to identify more potential churners, accepting a higher number of false-positive predictions.
 
+The backend is containerized using Docker and deployed on Render. A GitHub Actions CI workflow automatically tests the application, builds the Docker image, and verifies that the container starts and responds correctly before deployment.
+
 ## Tech Stack
 
 - **Language:** Python
@@ -23,7 +25,9 @@ The model prioritizes **recall** to identify more potential churners, accepting 
 - **Machine Learning:** Scikit-learn
 - **Model Serialization:** Joblib
 - **API:** FastAPI, Pydantic, Uvicorn
+- **Testing:** Pytest, HTTPX
 - **Containerization:** Docker
+- **CI/CD:** GitHub Actions
 - **Deployment:** Render
 - **Version Control:** Git and GitHub
 
@@ -113,6 +117,45 @@ Send a POST request to `/predict` with customer details in JSON format:
 
 The probability shown is an example for the supplied customer input. A prediction of `1` indicates churn, while `0` indicates no churn.
 
+## Automated Testing
+
+The backend includes automated API tests implemented using **Pytest** and FastAPI's `TestClient`.
+
+The tests cover:
+
+- **Health Check:** Verifies that the API root endpoint responds successfully.
+- **Prediction Endpoint:** Checks the prediction response structure and validates returned values.
+- **Input Validation:** Verifies that requests with missing required fields return HTTP `422`.
+
+Run the tests locally using:
+
+```bash
+python -m pytest -v
+```
+
+## CI/CD Pipeline
+
+The project uses **GitHub Actions** to automate backend validation and Docker container testing.
+
+The workflow is triggered by pushes and pull requests targeting the `main` branch.
+
+### CI Workflow
+
+1. **Checkout Repository:** Retrieves the project source code.
+2. **Set Up Python:** Configures the GitHub Actions runner with Python 3.12.
+3. **Install Dependencies:** Installs the required API and testing dependencies from `requirements-test.txt`.
+4. **Run Automated Tests:** Executes the backend test suite using Pytest.
+5. **Build Docker Image:** Builds the Docker image to verify that the application can be packaged successfully.
+6. **Run Docker Container:** Starts a container using the generated image.
+7. **Health Check:** Uses `curl` to verify that the API responds successfully through its HTTP endpoint.
+8. **Container Cleanup:** Attempts to stop the container after the health check, including when an earlier step fails.
+
+### Deployment Integration
+
+Render is configured to deploy the application **after CI checks pass**.
+
+This ensures that unsuccessful CI runs do not trigger a new deployment. The deployment process is integrated with the GitHub repository through Render's deployment settings.
+
 ## Project Structure
 
 ```text
@@ -124,12 +167,18 @@ customer_churn_prediction/
 │   └── churn_pipeline.joblib
 ├── src/
 │   └── predict.py
+├── tests/
+│   └── test_api.py
+├── .github/
+│   └── workflows/
+│       └── backend-ci.yml
 ├── data/                    # Local dataset; not tracked in Git
 ├── notebooks/               # Local analysis notebooks; not tracked in Git
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
 ├── requirements-api.txt
+├── requirements-test.txt
 └── README.md
 ```
 
@@ -192,16 +241,21 @@ Open `http://localhost:8000/docs` to test the API.
 - Understanding the trade-off between precision and recall when selecting a classification threshold.
 - Saving and loading a trained machine learning pipeline.
 - Creating and validating REST APIs with FastAPI and Pydantic.
+- Writing automated API tests using Pytest and TestClient.
 - Containerizing a machine learning application using Docker.
-- Deploying an API from GitHub to Render.
+- Creating CI workflows using GitHub Actions.
+- Automating test execution and Docker image builds.
+- Validating Docker containers through automated health checks.
+- Integrating CI checks with Render deployment to prevent deployment after failed checks.
 
 ## Limitations and Future Improvements
 
-- Add a React frontend for an interactive customer prediction experience.
 - Monitor model performance and data drift as new customer data becomes available.
 - Evaluate calibration and retrain the model when appropriate.
-- Add automated tests and continuous integration.
-- Compare against additional models and reassess the threshold using business costs and validation data.
+- Introduce branch protection rules and required status checks for the `main` branch.
+- Improve test coverage with additional edge cases and integration tests.
+- Explore staging environments and deployment rollback strategies.
+- Add monitoring and logging to track API availability and production errors.
 
 ## Author
 
